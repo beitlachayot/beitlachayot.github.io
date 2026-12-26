@@ -400,7 +400,8 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
     return Math.round((prev - p) / prev * 100);
   }
   function waLink(name, price){
-    var text = 'היי, אני רוצה להזמין: ' + name + ', ב-' + price + ' ₪ (מבצע סוף שנה)';
+    var text = 'היי, אני רוצה להזמין: ' + name + ', ב-' + price + ' ₪ (מבצע סוף שנה)' +
+      '\n\nכתובת:\nאימייל:';
     return 'https://wa.me/' + (CONFIG.phone || PHONE) + '?text=' + encodeURIComponent(text);
   }
   function priceHTML(p){
@@ -782,6 +783,8 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
       msg.push('טלפון: ' + d.phone);
       msg.push('כתובת למשלוח: ' + d.address);
     }
+    msg.push('');
+    msg.push('אימייל:');
     return 'https://wa.me/' + (CONFIG.phone || PHONE) + '?text=' + encodeURIComponent(msg.join('\n'));
   }
   function cartRender(){
