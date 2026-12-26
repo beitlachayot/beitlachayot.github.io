@@ -247,7 +247,20 @@ body.cart-open{overflow:hidden}
 .cart-ship{margin:2px 0 11px; font-size:12.5px; font-weight:800; color:#0f7a3d}
 [hidden]{display:none!important}
 .cart-panel.is-empty .cart-sum,
-.cart-panel.is-empty .cart-ship{display:none}
+.cart-panel.is-empty .cart-ship,
+.cart-panel.is-empty .cart-form{display:none}
+.cart-form{display:block; margin:12px 0 2px}
+.cart-form-title{margin:0 0 8px; font-size:13.5px; font-weight:900; color:var(--muted)}
+.cf-row{display:block; margin:0 0 8px}
+.cf-row span{display:block; margin:0 0 4px; font-size:12.5px; font-weight:800; color:var(--muted)}
+.cf-row input{
+  width:100%; box-sizing:border-box; font:inherit; font-size:16px; font-weight:700;
+  padding:11px 12px; border:1.5px solid var(--line); border-radius:12px;
+  background:#fff; color:inherit; text-align:right;
+}
+.cf-row input:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.cf-row input[aria-invalid="true"]{border-color:#c0392b; background:#fff6f5}
+.cf-err{margin:4px 0 0; font-size:12.5px; font-weight:800; color:#c0392b}
 .cart-foot .btn{margin-top:8px}
 .cart-foot .btn:first-of-type{margin-top:0}
 .toast{
@@ -333,6 +346,19 @@ body.cart-open{overflow:hidden}
       <p class="cart-meta" id="cart-meta"></p>
       <div class="cart-sum"><span>סכום כולל</span><b id="cart-total">0 ₪</b></div>
       <p class="cart-ship">משלוח חינם בכל הארץ</p>
+      <form class="cart-form" id="cart-form" novalidate>
+        <p class="cart-form-title">לאן לשלוח</p>
+        <label class="cf-row"><span>שם מלא</span>
+          <input id="cf-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="שם ושם משפחה" required>
+        </label>
+        <label class="cf-row"><span>טלפון</span>
+          <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="050-0000000" required>
+        </label>
+        <label class="cf-row"><span>כתובת מלאה למשלוח</span>
+          <input id="cf-addr" name="address" type="text" autocomplete="street-address" enterkeyhint="done" placeholder="רחוב, מספר בית, עיר, מיקוד" required>
+        </label>
+        <p class="cf-err" id="cf-err" role="alert" hidden>צריך למלא שם, טלפון וכתובת לפני שליחת ההזמנה.</p>
+      </form>
       <a class="btn btn-wa btn-block" id="cart-wa" href="#" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"/></svg>שלח הזמנה בוואטסאפ</a>
       <button class="btn btn-ghost btn-block" type="button" data-cart-close>המשך לקנות</button>
     </div>
@@ -663,6 +689,7 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
   /* ---------- cart ---------- */
   var CART_KEY = 'blc_cart_v1';
   var CART_MAX = 99;
+  var DETAIL_KEY = 'blc-customer-v1';
   var cart = {};
   var cartOpener = null;
   var toastTimer = null;
@@ -716,6 +743,31 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
     for (var i=0;i<lines.length;i++) t += lines[i].line;
     return Math.round(t * 100) / 100;
   }
+  function cartDetails(){
+    var n = document.getElementById('cf-name');
+    var p = document.getElementById('cf-phone');
+    var a = document.getElementById('cf-addr');
+    return {
+      name: n ? String(n.value || '').trim() : '',
+      phone: p ? String(p.value || '').trim() : '',
+      address: a ? String(a.value || '').trim() : ''
+    };
+  }
+  function cartDetailsSave(){
+    try { localStorage.setItem(DETAIL_KEY, JSON.stringify(cartDetails())); } catch(e) {}
+  }
+  function cartDetailsLoad(){
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(DETAIL_KEY) || 'null'); } catch(e) {}
+    if (!d) return;
+    var n = document.getElementById('cf-name'), p = document.getElementById('cf-phone'), a = document.getElementById('cf-addr');
+    if (n && !n.value && d.name) n.value = d.name;
+    if (p && !p.value && d.phone) p.value = d.phone;
+    if (a && !a.value && d.address) a.value = d.address;
+  }
+  function cartDetailsOk(d){
+    return d.name.length >= 2 && (d.phone.replace(/[^0-9]/g, '').length >= 9) && d.address.length >= 6;
+  }
   function cartWaLink(lines, total){
     var msg = ['היי, אני רוצה להזמין מ' + STORE + ':', ''];
     for (var i=0;i<lines.length;i++){
@@ -723,8 +775,13 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
     }
     msg.push('');
     msg.push('סכום כולל: ' + money(total) + ' (משלוח חינם)');
-    msg.push('');
-    msg.push('לאן לשלוח? אשמח לכתובת למשלוח.');
+    var d = cartDetails();
+    if (cartDetailsOk(d)){
+      msg.push('');
+      msg.push('שם: ' + d.name);
+      msg.push('טלפון: ' + d.phone);
+      msg.push('כתובת למשלוח: ' + d.address);
+    }
     return 'https://wa.me/' + (CONFIG.phone || PHONE) + '?text=' + encodeURIComponent(msg.join('\n'));
   }
   function cartRender(){
@@ -878,6 +935,54 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
       cartClose();
     }
   });
+  function cartDetailFields(){
+    return ['cf-name','cf-phone','cf-addr'];
+  }
+  function cartValidate(){
+    var d = cartDetails();
+    var bad = [];
+    if (!(d.name.length >= 2)) bad.push('cf-name');
+    if (!(d.phone.replace(/[^0-9]/g, '').length >= 9)) bad.push('cf-phone');
+    if (!(d.address.length >= 6)) bad.push('cf-addr');
+    var fields = cartDetailFields();
+    for (var i=0;i<fields.length;i++){
+      var el = document.getElementById(fields[i]);
+      if (!el) continue;
+      if (bad.indexOf(fields[i]) > -1) el.setAttribute('aria-invalid','true');
+      else el.removeAttribute('aria-invalid');
+    }
+    var err = document.getElementById('cf-err');
+    if (err) err.hidden = bad.length === 0;
+    return bad;
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var wa = (t && t.closest) ? t.closest('#cart-wa') : null;
+    if (!wa) return;
+    var bad = cartValidate();
+    if (bad.length){
+      e.preventDefault();
+      var first = document.getElementById(bad[0]);
+      if (first) try { first.focus({preventScroll:false}); } catch(err) { first.focus(); }
+      return;
+    }
+    cartDetailsSave();
+    var lines = cartLines();
+    wa.href = cartWaLink(lines, cartTotal(lines));
+  });
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (!t || !t.id || cartDetailFields().indexOf(t.id) === -1) return;
+    t.removeAttribute('aria-invalid');
+    var err = document.getElementById('cf-err');
+    if (err) err.hidden = true;
+    cartDetailsSave();
+    var wa = document.getElementById('cart-wa');
+    if (wa && !wa.hidden){
+      var lines = cartLines();
+      wa.href = cartWaLink(lines, cartTotal(lines));
+    }
+  });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' || e.keyCode === 27) cartClose();
   });
@@ -886,6 +991,7 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
 
   function start(){
     cartLoad();                   // restore the cart from localStorage
+    cartDetailsLoad();            // restore the customer's delivery details
     render(BUILTIN);              // never render empty
     fetchConfig().then(function(cfg){
       if (!cfg) return;           // no tab, empty tab, bad shape: keep defaults
