@@ -13,7 +13,7 @@
 :root{
   --bg:#faf6ef; --surface:#ffffff; --ink:#16181c; --muted:#6d6a66; --line:#eae2d5;
   --brand:#14503f; --brand-2:#1f7359; --brand-3:#0f4034; --sale:#cf3a2b; --sale-soft:#fdeeeb;
-  --wa:#17a34a; --radius:20px;
+  --wa:#0f7d38; --radius:20px;
   --shadow:0 1px 2px rgba(22,24,28,.05), 0 10px 26px -16px rgba(22,24,28,.45);
 }
 *{box-sizing:border-box}
@@ -118,8 +118,8 @@ img{max-width:100%; height:auto; display:block}
 .price-row{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
 .plabel{font-size:11.5px; font-weight:900; color:var(--sale); letter-spacing:.2px}
 .price{font-size:26px; font-weight:900; letter-spacing:-.7px; color:var(--ink)}
-.price-old{font-size:15.5px; color:#a49e96; text-decoration:line-through; text-decoration-thickness:2px}
-.save{font-size:12px; font-weight:900; color:var(--sale); background:var(--sale-soft); padding:4px 9px; border-radius:999px; white-space:nowrap}
+.price-old{font-size:15.5px; color:#6f6b66; text-decoration:line-through; text-decoration-thickness:2px}
+.save{font-size:12px; font-weight:900; color:#a8251a; background:var(--sale-soft); padding:4px 9px; border-radius:999px; white-space:nowrap}
 .meta{font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
 .meta .free{color:#0f7a3d; font-weight:800}
 .card .cta{margin-top:auto; padding-top:4px}
@@ -156,7 +156,7 @@ img{max-width:100%; height:auto; display:block}
 .buybar .inner{max-width:1000px; margin:0 auto; display:flex; align-items:center; gap:12px}
 .buybar .bp{display:flex; flex-direction:column; line-height:1.15; flex:none}
 .buybar .bp b{font-size:20px; font-weight:900; letter-spacing:-.5px}
-.buybar .bp s{font-size:12px; color:#a49e96}
+.buybar .bp s{font-size:12px; color:#6f6b66}
 .buybar .btn{flex:1; min-height:48px}
 
 /* ---- footer ---- */
@@ -260,7 +260,7 @@ body.cart-open{overflow:hidden}
   padding:11px 12px; border:1.5px solid var(--line); border-radius:12px;
   background:#fff; color:inherit; text-align:right;
 }
-.cf-row input:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.cf-row input:focus{outline:3px solid #2f9e7a; outline-offset:2px; border-color:var(--brand)}
 .cf-row input[aria-invalid="true"]{border-color:#c0392b; background:#fff6f5}
 .cf-err{margin:4px 0 0; font-size:12.5px; font-weight:800; color:#c0392b}
 .cart-foot .btn{margin-top:8px}
@@ -279,9 +279,16 @@ body.cart-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){ .cart-panel,.cart-scrim,.toast span{transition:none!important} }
 
 :focus-visible{outline:3px solid #2f9e7a; outline-offset:2px; border-radius:8px}
+.skip{position:absolute; inset-inline-start:8px; top:-64px; z-index:100; background:var(--brand); color:#fff;
+  font-size:15px; font-weight:800; text-decoration:none; padding:12px 18px; border-radius:0 0 14px 14px;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.6); transition:top .15s ease}
+.skip:focus{top:0}
+.skip:focus-visible{outline:3px solid #2f9e7a; outline-offset:2px}
+h1:focus,h2:focus{outline:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#main-content">דלג לתוכן הראשי</a>
 
 <div class="salestrip"><span class="banner-text">מבצע סוף שנה · משלוח חינם בכל הארץ · <span class="sale-end">עד סוף דצמבר</span></span></div>
 
@@ -294,7 +301,7 @@ body.cart-open{overflow:hidden}
 </div></header>
 
 <section class="view active" id="view-home" data-title="בית לחיות — ציוד לכלבים וחתולים">
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
   <div class="hero">
     <span class="hero-pill">מבצע סוף שנה</span>
     <h1 class="hero-title">ציוד קטן לכלבים וחתולים<br class="br-m"> שפותר את מה שמעצבן כל יום</h1>
@@ -328,7 +335,7 @@ body.cart-open{overflow:hidden}
 </main>
 <footer class="site"><div class="wrap">
   <p><strong>בית לחיות</strong> · כלבים וחתולים</p>
-  <p><a href="https://wa.me/972544988818">וואטסאפ</a></p>
+  <p><a href="https://wa.me/972544988818">וואטסאפ</a> · <a href="accessibility.html">הצהרת נגישות</a></p>
 </div></footer>
 </section>
 
@@ -351,13 +358,13 @@ body.cart-open{overflow:hidden}
       <form class="cart-form" id="cart-form" novalidate>
         <p class="cart-form-title">לאן לשלוח</p>
         <label class="cf-row"><span>שם מלא</span>
-          <input id="cf-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="שם ושם משפחה" required>
+          <input id="cf-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="שם ושם משפחה" aria-describedby="cf-err" required>
         </label>
         <label class="cf-row"><span>טלפון</span>
-          <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="050-0000000" required>
+          <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="050-0000000" aria-describedby="cf-err" required>
         </label>
         <label class="cf-row"><span>כתובת מלאה למשלוח</span>
-          <input id="cf-addr" name="address" type="text" autocomplete="street-address" enterkeyhint="done" placeholder="רחוב, מספר בית, עיר, מיקוד" required>
+          <input id="cf-addr" name="address" type="text" autocomplete="street-address" enterkeyhint="done" placeholder="רחוב, מספר בית, עיר, מיקוד" aria-describedby="cf-err" required>
         </label>
         <p class="cf-err" id="cf-err" role="alert" hidden>צריך למלא שם, טלפון וכתובת לפני שליחת ההזמנה.</p>
       </form>
@@ -366,7 +373,7 @@ body.cart-open{overflow:hidden}
     </div>
   </aside>
 </div>
-<div class="toast" id="toast" aria-hidden="true"><span id="toast-text"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span id="toast-text"></span></div>
 
 
 
@@ -461,7 +468,7 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
         '</section>' +
         '<a class="btn btn-ghost btn-block" href="#home">לכל המוצרים</a>' +
         '<footer class="site"><div><p>' + esc(STORE) + ' · כלבים וחתולים</p>' +
-        '<p><a href="https://wa.me/' + PHONE + '">וואטסאפ</a></p></div></footer>' +
+        '<p><a href="https://wa.me/' + PHONE + '">וואטסאפ</a> · <a href="accessibility.html">הצהרת נגישות</a></p></div></footer>' +
       '</main>' +
       '<div class="buybar"><div class="inner">' +
         '<div class="bp"><b>' + esc(money(p.price)) + '</b>' + (prev > p.price ? '<s>' + esc(money(prev)) + '</s>' : '') + '</div>' +
@@ -477,6 +484,7 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
     }
   }
   var lastHash = null;
+  var firstRoute = true;
   function route(){
     var h = (location.hash || '').replace(/^#\/?/, '');
     if (h === 'catalog' || h === 'delivery') h = 'home';
@@ -489,7 +497,21 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
     if (target) {
       target.className = 'view active';
       document.title = target.getAttribute('data-title') || document.title;
+      /* keep the skip link pointing at the main landmark of the visible view */
+      var mains = document.querySelectorAll('main');
+      for (var m=0;m<mains.length;m++) if (mains[m].id === 'main-content') mains[m].removeAttribute('id');
+      var activeMain = target.querySelector('main');
+      if (activeMain) activeMain.id = 'main-content';
+      /* move focus to the new page heading so screen readers and keyboards land in the content */
+      if (changed && !firstRoute) {
+        var hd = target.querySelector('h1');
+        if (hd) {
+          hd.setAttribute('tabindex','-1');
+          try { hd.focus({preventScroll:true}); } catch(e) { try { hd.focus(); } catch(e2){} }
+        }
+      }
     }
+    firstRoute = false;
     if (h === 'delivery') {
       var d = document.getElementById('delivery');
       if (d) d.scrollIntoView();
@@ -990,7 +1012,18 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
     }
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' || e.keyCode === 27) cartClose();
+    if (e.key === 'Escape' || e.keyCode === 27){ cartClose(); return; }
+    /* keep Tab inside the cart dialog while it is open */
+    if (e.key !== 'Tab' && e.keyCode !== 9) return;
+    var layer = document.getElementById('cart-layer');
+    if (!layer || layer.hidden || layer.className.indexOf('open') === -1) return;
+    var f = layer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+    var vis = [];
+    for (var i=0;i<f.length;i++){ if (f[i].offsetParent !== null) vis.push(f[i]); }
+    if (!vis.length) return;
+    var first = vis[0], last = vis[vis.length-1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
 
   var STATE = { list: BUILTIN };
