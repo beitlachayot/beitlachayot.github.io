@@ -247,9 +247,11 @@ body.cart-open{overflow:hidden}
 .cart-sum span{font-size:15px; font-weight:800; color:var(--muted)}
 .cart-sum b{font-size:25px; font-weight:900; letter-spacing:-.7px; font-variant-numeric:tabular-nums}
 .cart-ship{margin:2px 0 11px; font-size:12.5px; font-weight:800; color:#0f7a3d}
+.cart-pay{margin:0 0 12px; font-size:12.5px; font-weight:700; color:#3c3a38; line-height:1.5}
 [hidden]{display:none!important}
 .cart-panel.is-empty .cart-sum,
 .cart-panel.is-empty .cart-ship,
+.cart-panel.is-empty .cart-pay,
 .cart-panel.is-empty .cart-form{display:none}
 .cart-form{display:block; margin:12px 0 2px}
 .cart-form-title{margin:0 0 8px; font-size:13.5px; font-weight:900; color:var(--muted)}
@@ -330,6 +332,7 @@ h1:focus,h2:focus{outline:none}
     <p><strong>מי משלם על ההחזרה:</strong> מוצר שהגיע פגום או לא תואם למה שהזמנת - המשלוח חזרה עליי. ביטול מכל סיבה אחרת - המשלוח חזרה על חשבונך.</p>
     <p><strong>ההחזר הכספי:</strong> עד 14 יום מיום שקיבלתי ממך הודעה על הביטול, באותו אמצעי תשלום שבו שילמת. אין דמי ביטול.</p>
     <p>רוצה לבטל או להחזיר? דבר איתי בוואטסאפ ונסגור את זה.</p>
+    <p><strong>תשלום.</strong> אפשר בביט ל-058-558-8833, או בהעברה בנקאית. את פרטי החשבון נשלח בוואטסאפ.</p>
     <p>הזמנות ושאלות: <a href="https://wa.me/972544988818">וואטסאפ</a>.</p>
   </section>
 </main>
@@ -355,6 +358,7 @@ h1:focus,h2:focus{outline:none}
       <p class="cart-meta" id="cart-meta"></p>
       <div class="cart-sum"><span>סכום כולל</span><b id="cart-total">0 ₪</b></div>
       <p class="cart-ship">משלוח חינם בכל הארץ</p>
+      <p class="cart-pay">תשלום בביט ל-058-558-8833, או בהעברה בנקאית. את פרטי החשבון נשלח בוואטסאפ.</p>
       <form class="cart-form" id="cart-form" novalidate>
         <p class="cart-form-title">לאן לשלוח</p>
         <label class="cf-row"><span>שם מלא</span>
@@ -463,6 +467,7 @@ var BUILTIN = [{"id": "brush", "name": "מברשת הסרת שיער עם ניק
         '<div class="copy">' + copy + '</div>' + note +
         '<section class="section"><h2>משלוח והחזרות</h2>' +
           '<p>משלוח חינם, עד הבית. אספקה ' + esc(p.delivery) + ' מההזמנה.</p>' +
+          '<p>תשלום בביט ל-058-558-8833, או בהעברה בנקאית. פרטים בוואטסאפ.</p>' +
           '<p>ביטול עד 14 יום מיום קבלת המוצר. מוצר שלא נעשה בו שימוש מוחזר במלואו. מוצר שנעשה בו שימוש, בניכוי ירידת ערך.</p>' +
           '<p><a href="#delivery">הפירוט המלא</a></p>' +
         '</section>' +
